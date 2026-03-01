@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://c05htcgxghnds"
+path="res://.godot/imported/ButtonFightMask.bmp-5797ff93b9005a74804fa0e5439327a1.res"
+
+[deps]
+
+source_file="res://Assets/RobotFight/ButtonFightMask.bmp"
+dest_files=["res://.godot/imported/ButtonFightMask.bmp-5797ff93b9005a74804fa0e5439327a1.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

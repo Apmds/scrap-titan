@@ -1,0 +1,290 @@
+[gd_scene load_steps=18 format=3 uid="uid://crp1tmry3vknn"]
+
+[ext_resource type="Script" path="res://Scripts/robot_build.gd" id="1_8o725"]
+[ext_resource type="Texture2D" uid="uid://ef1styh4ffr0" path="res://Assets/RobotBuild/head.png" id="2_ete5l"]
+[ext_resource type="Texture2D" uid="uid://cxh6tbixkth0" path="res://Assets/RobotBuild/background.png" id="2_g5qhd"]
+[ext_resource type="Texture2D" uid="uid://bc63cdlcvskqf" path="res://Assets/RobotBuild/backgroundImage1.png" id="3_3ah8c"]
+[ext_resource type="Texture2D" uid="uid://sxae18kkslpx" path="res://Assets/RobotBuild/arm.png" id="3_btxfp"]
+[ext_resource type="Texture2D" uid="uid://curyce56hn2el" path="res://Assets/Pieces/scrap_icon.png" id="3_ctnv1"]
+[ext_resource type="Texture2D" uid="uid://by4tddldbj2iy" path="res://Assets/RobotBuild/hand.png" id="4_3dero"]
+[ext_resource type="Texture2D" uid="uid://dcqf3xnujnqr5" path="res://Assets/RobotBuild/backgroundImage2.png" id="4_est68"]
+[ext_resource type="Texture2D" uid="uid://5fxf6v83hsqy" path="res://Assets/Pieces/missile.png" id="4_u4kuu"]
+[ext_resource type="Texture2D" uid="uid://bg452jm02gb6f" path="res://Assets/RobotBuild/body.png" id="5_g5knj"]
+[ext_resource type="Texture2D" uid="uid://cto6b7spqms4u" path="res://Assets/RobotBuild/missile.png" id="6_us0d6"]
+[ext_resource type="Texture2D" uid="uid://cwonam0lqhbyr" path="res://Assets/RobotBuild/leg.png" id="7_d8hy4"]
+[ext_resource type="Texture2D" uid="uid://5der3e32yml0" path="res://Assets/RobotBuild/foot.png" id="8_epgr3"]
+[ext_resource type="FontFile" uid="uid://hftjt166ltjs" path="res://Assets/Fonts/dogicapixel.otf" id="14_06pr1"]
+[ext_resource type="Texture2D" uid="uid://07qmi8yqa2o0" path="res://Assets/Panels/PieceExplanationPanel.png" id="15_k8ucv"]
+[ext_resource type="AudioStream" uid="uid://j3kkx0bcoo7w" path="res://Assets/SoundEffects/wrong.wav" id="15_phs2v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oftgf"]
+texture = ExtResource("15_k8ucv")
+
+[node name="RobotBuild" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_8o725")
+rows = 5
+columns = 7
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Color" type="Sprite2D" parent="Background"]
+scale = Vector2(960, 540)
+texture = ExtResource("2_g5qhd")
+centered = false
+
+[node name="PlanProp" type="Sprite2D" parent="Background"]
+position = Vector2(102, 222)
+rotation = -0.785398
+scale = Vector2(2, 2)
+texture = ExtResource("3_3ah8c")
+
+[node name="CornerProp" type="Sprite2D" parent="Background"]
+position = Vector2(896, 64)
+scale = Vector2(2, 2)
+texture = ExtResource("4_est68")
+
+[node name="CornerProp2" type="Sprite2D" parent="Background"]
+position = Vector2(896, 476)
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("4_est68")
+
+[node name="CornerProp3" type="Sprite2D" parent="Background"]
+position = Vector2(64, 476)
+rotation = 3.14159
+scale = Vector2(2, 2)
+texture = ExtResource("4_est68")
+
+[node name="CornerProp4" type="Sprite2D" parent="Background"]
+position = Vector2(64, 64)
+rotation = 4.71239
+scale = Vector2(2, 2)
+texture = ExtResource("4_est68")
+
+[node name="PieceAmounts" type="Control" parent="Background"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 700.0
+offset_top = 215.0
+offset_right = 851.0
+offset_bottom = 306.0
+scale = Vector2(2, 2)
+metadata/_edit_group_ = true
+
+[node name="Scrap" type="TextureRect" parent="Background/PieceAmounts"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+texture = ExtResource("3_ctnv1")
+stretch_mode = 2
+
+[node name="ScrapLabel" type="Label" parent="Background/PieceAmounts"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 15.0
+offset_right = 104.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("14_06pr1")
+text = "X ##"
+vertical_alignment = 1
+
+[node name="Missiles" type="TextureRect" parent="Background/PieceAmounts"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 50.0
+offset_bottom = 90.0
+texture = ExtResource("4_u4kuu")
+stretch_mode = 2
+
+[node name="MissilesLabel" type="Label" parent="Background/PieceAmounts"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 55.0
+offset_right = 104.0
+offset_bottom = 78.0
+theme_override_fonts/font = ExtResource("14_06pr1")
+text = "X ##"
+vertical_alignment = 1
+
+[node name="Grid" type="Node2D" parent="."]
+position = Vector2(480, 540)
+
+[node name="PieceButtons" type="GridContainer" parent="."]
+offset_left = 80.0
+offset_top = 45.0
+offset_right = 514.0
+offset_bottom = 85.0
+scale = Vector2(2, 2)
+theme_override_constants/h_separation = 30
+columns = 7
+
+[node name="Head" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("2_ete5l")
+texture_pressed = ExtResource("2_ete5l")
+texture_hover = ExtResource("2_ete5l")
+texture_disabled = ExtResource("2_ete5l")
+texture_focused = ExtResource("2_ete5l")
+
+[node name="Arm" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("3_btxfp")
+texture_pressed = ExtResource("3_btxfp")
+texture_hover = ExtResource("3_btxfp")
+texture_disabled = ExtResource("3_btxfp")
+texture_focused = ExtResource("3_btxfp")
+
+[node name="Hand" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("4_3dero")
+texture_pressed = ExtResource("4_3dero")
+texture_hover = ExtResource("4_3dero")
+texture_disabled = ExtResource("4_3dero")
+texture_focused = ExtResource("4_3dero")
+
+[node name="Body" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("5_g5knj")
+texture_pressed = ExtResource("5_g5knj")
+texture_hover = ExtResource("5_g5knj")
+texture_disabled = ExtResource("5_g5knj")
+texture_focused = ExtResource("5_g5knj")
+
+[node name="Leg" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("7_d8hy4")
+texture_pressed = ExtResource("7_d8hy4")
+texture_hover = ExtResource("7_d8hy4")
+texture_disabled = ExtResource("7_d8hy4")
+texture_focused = ExtResource("7_d8hy4")
+
+[node name="Feet" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("8_epgr3")
+texture_pressed = ExtResource("8_epgr3")
+texture_hover = ExtResource("8_epgr3")
+texture_disabled = ExtResource("8_epgr3")
+texture_focused = ExtResource("8_epgr3")
+
+[node name="Missile" type="TextureButton" parent="PieceButtons"]
+layout_mode = 2
+texture_normal = ExtResource("6_us0d6")
+texture_pressed = ExtResource("6_us0d6")
+texture_hover = ExtResource("6_us0d6")
+texture_disabled = ExtResource("6_us0d6")
+texture_focused = ExtResource("6_us0d6")
+
+[node name="ExplanationPanel" type="Panel" parent="."]
+visible = false
+offset_left = 25.0
+offset_top = 275.0
+offset_right = 197.0
+offset_bottom = 457.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_oftgf")
+
+[node name="PieceName" type="Label" parent="ExplanationPanel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 162.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_06pr1")
+theme_override_font_sizes/font_size = 16
+text = "Title"
+
+[node name="Explanation" type="Label" parent="ExplanationPanel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 40.0
+offset_right = 162.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_06pr1")
+theme_override_font_sizes/font_size = 8
+text = "Explanation"
+autowrap_mode = 2
+
+[node name="PiecePrices" type="Control" parent="ExplanationPanel"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 86.0
+offset_right = 161.0
+offset_bottom = 177.0
+
+[node name="Scrap" type="TextureRect" parent="ExplanationPanel/PiecePrices"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 49.0
+offset_right = 36.0
+offset_bottom = 89.0
+texture = ExtResource("3_ctnv1")
+stretch_mode = 2
+
+[node name="ScrapLabel" type="Label" parent="ExplanationPanel/PiecePrices"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 55.0
+offset_right = 81.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_06pr1")
+text = "X ##"
+vertical_alignment = 1
+
+[node name="Missiles" type="TextureRect" parent="ExplanationPanel/PiecePrices"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 85.0
+offset_top = 49.0
+offset_right = 125.0
+offset_bottom = 89.0
+texture = ExtResource("4_u4kuu")
+stretch_mode = 2
+
+[node name="MissilesLabel" type="Label" parent="ExplanationPanel/PiecePrices"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 55.0
+offset_right = 170.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_06pr1")
+text = "X #"
+vertical_alignment = 1
+
+[node name="GrabSprite" type="Sprite2D" parent="."]
+
+[node name="WrongSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_phs2v")
+bus = &"Sound effects"
+
+[connection signal="button_down" from="PieceButtons/Head" to="." method="_on_head_down"]
+[connection signal="mouse_entered" from="PieceButtons/Head" to="." method="_on_head_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Head" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Arm" to="." method="_on_arm_down"]
+[connection signal="mouse_entered" from="PieceButtons/Arm" to="." method="_on_arm_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Arm" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Hand" to="." method="_on_hand_down"]
+[connection signal="mouse_entered" from="PieceButtons/Hand" to="." method="_on_hand_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Hand" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Body" to="." method="_on_body_down"]
+[connection signal="mouse_entered" from="PieceButtons/Body" to="." method="_on_body_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Body" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Leg" to="." method="_on_leg_down"]
+[connection signal="mouse_entered" from="PieceButtons/Leg" to="." method="_on_leg_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Leg" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Feet" to="." method="_on_feet_down"]
+[connection signal="mouse_entered" from="PieceButtons/Feet" to="." method="_on_feet_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Feet" to="." method="_on_piece_buttons_mouse_exited"]
+[connection signal="button_down" from="PieceButtons/Missile" to="." method="_on_missile_down"]
+[connection signal="mouse_entered" from="PieceButtons/Missile" to="." method="_on_missile_button_mouse_entered"]
+[connection signal="mouse_exited" from="PieceButtons/Missile" to="." method="_on_piece_buttons_mouse_exited"]

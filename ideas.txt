@@ -1,0 +1,33 @@
+itens de apanhar:
+
+misseis                                   X
+"scrap" (porcas, parafusos e metal)       X
+
+
+peças:
+
+braços                                    X
+mãos                                      X
+
+misseis                                   X
+
+cabeça                                    X
+corpo                                     X
+
+pernas                                    X
+pés                                       X
+
+
+ataques:
+
+- cabeça: cabeçada
+- braço: "poking"
+- mão: "pinching"
+- perna: "stump leg poking"
+
+- pé: pezada
+- misseis: lançar míssil (gasta míssil do slot)
+- braço + mão: soco
+- perna + pé: pontapé
+
+- braço + braço: abraço

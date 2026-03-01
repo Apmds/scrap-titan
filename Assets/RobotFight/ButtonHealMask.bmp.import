@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cwuw3gjsejvf4"
+path="res://.godot/imported/ButtonHealMask.bmp-47f7a91d056d574bcd4fed7252a32bdf.res"
+
+[deps]
+
+source_file="res://Assets/RobotFight/ButtonHealMask.bmp"
+dest_files=["res://.godot/imported/ButtonHealMask.bmp-47f7a91d056d574bcd4fed7252a32bdf.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

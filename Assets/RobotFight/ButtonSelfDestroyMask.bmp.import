@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://balykclnoe8i1"
+path="res://.godot/imported/ButtonSelfDestroyMask.bmp-064e495c1822640ff57b58b3612a5cc4.res"
+
+[deps]
+
+source_file="res://Assets/RobotFight/ButtonSelfDestroyMask.bmp"
+dest_files=["res://.godot/imported/ButtonSelfDestroyMask.bmp-064e495c1822640ff57b58b3612a5cc4.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

@@ -1,0 +1,1266 @@
+[gd_scene load_steps=73 format=3 uid="uid://cg11voxk30jkc"]
+
+[ext_resource type="Script" path="res://Scripts/robot_fight.gd" id="1_05fhn"]
+[ext_resource type="Texture2D" uid="uid://brk3dx5ehj036" path="res://Assets/RobotFight/ButtonFight.png" id="1_kqhus"]
+[ext_resource type="Texture2D" uid="uid://dtyhnwwjy3d2w" path="res://Assets/RobotFight/ButtonHeal.png" id="2_0ktqu"]
+[ext_resource type="Texture2D" uid="uid://0yx5uuhcfrh7" path="res://Assets/RobotFight/ButtonFightHover.png" id="3_2ijnw"]
+[ext_resource type="Texture2D" uid="uid://bmfnli5qfrlwf" path="res://Assets/RobotFight/ButtonSelfDestroy.png" id="3_ac775"]
+[ext_resource type="Texture2D" uid="uid://cx3iop6ey0a11" path="res://Assets/RobotFight/ButtonFightPressed.png" id="3_hswn8"]
+[ext_resource type="BitMap" uid="uid://c05htcgxghnds" path="res://Assets/RobotFight/ButtonFightMask.bmp" id="3_yomnl"]
+[ext_resource type="Texture2D" uid="uid://c2hvpfgjqfl4t" path="res://Assets/RobotFight/HpBar.png" id="4_pw6fj"]
+[ext_resource type="BitMap" uid="uid://balykclnoe8i1" path="res://Assets/RobotFight/ButtonSelfDestroyMask.bmp" id="5_4ka6p"]
+[ext_resource type="BitMap" uid="uid://cwuw3gjsejvf4" path="res://Assets/RobotFight/ButtonHealMask.bmp" id="5_q1n71"]
+[ext_resource type="Texture2D" uid="uid://btiirwpwqaqfj" path="res://Assets/RobotFight/Monster.png" id="6_jkrl3"]
+[ext_resource type="Texture2D" uid="uid://c5685npvj2lc6" path="res://Assets/RobotFight/ButtonHealPressed.png" id="7_irono"]
+[ext_resource type="Texture2D" uid="uid://bkvwrys5m5mqg" path="res://Assets/RobotFight/ButtonHealHover.png" id="8_cb8vr"]
+[ext_resource type="FontFile" uid="uid://hftjt166ltjs" path="res://Assets/Fonts/dogicapixel.otf" id="10_r6wl8"]
+[ext_resource type="Texture2D" uid="uid://curyce56hn2el" path="res://Assets/Pieces/scrap_icon.png" id="11_27olc"]
+[ext_resource type="Texture2D" uid="uid://vmcm3omufg1q" path="res://Assets/RobotFight/ButtonSelfDestroyPressed.png" id="11_ly53f"]
+[ext_resource type="Texture2D" uid="uid://cqd0td2j1qu5e" path="res://Assets/RobotFight/ButtonSelfDestroyHover.png" id="12_4wnyu"]
+[ext_resource type="AudioStream" uid="uid://j3kkx0bcoo7w" path="res://Assets/SoundEffects/wrong.wav" id="12_cl550"]
+[ext_resource type="Texture2D" uid="uid://yyxa21a21j4" path="res://Assets/Panels/FightPanel.png" id="13_0cse6"]
+[ext_resource type="Texture2D" uid="uid://06h3qed8i8p6" path="res://Assets/Buttons/AttackSelect.png" id="13_tvf14"]
+[ext_resource type="Texture2D" uid="uid://cftgx7cpva82y" path="res://Assets/Buttons/LeftArrowButton3.png" id="14_krlls"]
+[ext_resource type="Texture2D" uid="uid://byval3f3w0fet" path="res://Assets/Buttons/LeftArrowButton2.png" id="14_sjc4j"]
+[ext_resource type="Texture2D" uid="uid://v428v4j4qcot" path="res://Assets/Panels/BigPanel.png" id="15_dsr8s"]
+[ext_resource type="Texture2D" uid="uid://dtyx3q7hg1ljb" path="res://Assets/Buttons/RightArrowButton2.png" id="16_7b767"]
+[ext_resource type="Texture2D" uid="uid://dcaw8dasubt0i" path="res://Assets/RobotFight/explosion.png" id="18_gnx43"]
+[ext_resource type="AudioStream" uid="uid://ca4etek5fatj8" path="res://Assets/SoundEffects/punch.mp3" id="19_nbunb"]
+[ext_resource type="Texture2D" uid="uid://y5netgyagqyy" path="res://Assets/RobotFight/missileAttack.png" id="19_p72u8"]
+[ext_resource type="AudioStream" uid="uid://d57g4enuliha" path="res://Assets/SoundEffects/punch2.mp3" id="20_fe5rf"]
+[ext_resource type="Texture2D" uid="uid://bohvfk1blxw1b" path="res://Assets/Buttons/AttackSelectHover.png" id="21_6afmn"]
+[ext_resource type="AudioStream" uid="uid://ctl6e2fd8j7pg" path="res://Assets/SoundEffects/punch3.mp3" id="21_sqapv"]
+[ext_resource type="Texture2D" uid="uid://cdvu2nb3koaer" path="res://Assets/Buttons/AttackSelectPressed.png" id="22_7dvlx"]
+[ext_resource type="AudioStream" uid="uid://b0180c1g2emfj" path="res://Assets/SoundEffects/explosionMissile.mp3" id="23_g1403"]
+[ext_resource type="AudioStream" uid="uid://cdhayq7k0owns" path="res://Assets/SoundEffects/distant_explosion.mp3" id="25_mnlw1"]
+[ext_resource type="AudioStream" uid="uid://dyuiv5od160l2" path="res://Assets/SoundEffects/slash.mp3" id="27_ta4t3"]
+[ext_resource type="AudioStream" uid="uid://tavra6on7i4y" path="res://Assets/SoundEffects/boneBreak.mp3" id="35_h42c2"]
+
+[sub_resource type="Gradient" id="Gradient_v7uen"]
+colors = PackedColorArray(0.152941, 0.737255, 0.94902, 1, 0.152941, 0.737255, 0.94902, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hcbog"]
+gradient = SubResource("Gradient_v7uen")
+width = 20
+height = 29
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x5p75"]
+texture = ExtResource("13_tvf14")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d121n"]
+texture = ExtResource("21_6afmn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ompr1"]
+texture = ExtResource("22_7dvlx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bwx0s"]
+texture = ExtResource("21_6afmn")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4le0m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_anxhl"]
+texture = ExtResource("13_tvf14")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ltw3"]
+texture = ExtResource("13_tvf14")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gffja"]
+texture = ExtResource("13_tvf14")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61qxb"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p58e1"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvbi7"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3tqa"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfol5"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyqyy"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khjdg"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbiw1"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_248h3"]
+atlas = ExtResource("18_gnx43")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t47d5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61qxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p58e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvbi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3tqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfol5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyqyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khjdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbiw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_248h3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="Animation" id="Animation_iyhw7"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(29, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RobotHpBar/BarColor:size:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(152, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RobotHpBar/BarColor:size:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MonsterHpBar/BarColor:size:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(152, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MonsterHpBar/BarColor:size:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Monster:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(364, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Monster:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(116, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Robot:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Monster:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("EndFightFade:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("EndFightFade/ColorRect:color:r")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("EndFightFade/ColorRect:color:g")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("EndFightFade/ColorRect:color:b")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("EndFightFade/ColorRect:color:a")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_uwv08"]
+resource_name = "attack_headbutt"
+length = 1.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.785398, -0.25, 0, 0.25, 0, -0.785398, -0.25, 0, 0.25, 0, 1.0472, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 0.7, 1.1)
+}
+
+[sub_resource type="Animation" id="Animation_7gfbd"]
+resource_name = "attack_headbutt_recover"
+length = 0.4
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1.0472, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4)
+}
+
+[sub_resource type="Animation" id="Animation_w6l68"]
+resource_name = "attack_kick"
+length = 1.6
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(160, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Robot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1.0472, -0.25, 0, 0.25, 0, -0.523599, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 1, 1.6)
+}
+
+[sub_resource type="Animation" id="Animation_go7er"]
+resource_name = "attack_leg_poke"
+length = 1.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(160, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0, 180, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Robot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.610865, -0.25, 0, 0.25, 0, -0.610865, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_uyilp"]
+resource_name = "attack_leg_poke_recover"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(180, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Robot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-0.610865, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_f2tjc"]
+resource_name = "attack_pinch"
+length = 0.2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.261799, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="Animation" id="Animation_drkbe"]
+resource_name = "attack_pinch_recover"
+length = 0.2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.261799, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="Animation" id="Animation_3gk5o"]
+resource_name = "attack_poke"
+length = 0.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(160, -0.25, 0, 0.25, 0, 180, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="Animation" id="Animation_at4vx"]
+resource_name = "attack_poke_recover"
+length = 0.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(180, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="Animation" id="Animation_ns4cv"]
+resource_name = "attack_punch"
+length = 1.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0, 220, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.5, 0.7, 0.8, 1, 1.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 60, -0.25, 0, 0.25, 0, 50, -0.25, 0, 0.25, 0, 60, -0.25, 0, 0.25, 0, 50, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.5, 0.7, 0.8, 1, 1.3)
+}
+
+[sub_resource type="Animation" id="Animation_xyfwp"]
+resource_name = "attack_teep"
+length = 0.9
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.5708, -0.25, 0, 0.25, 0, -1.5708, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 0.6)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(160, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0, 190, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 0.6, 0.9)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Robot:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(55, -0.25, 0, 0.25, 0, 120, -0.25, 0, 0.25, 0, 120, -0.25, 0, 0.25, 0, 120, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 0.6, 0.9)
+}
+
+[sub_resource type="Animation" id="Animation_v0e21"]
+resource_name = "attack_teep_recover"
+length = 1.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-1.5708, -0.25, 0, 0.25, 0, -1.5708, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4, 1.1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(190, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0, 160, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4, 1.1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Robot:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(120, -0.25, 0, 0.25, 0, 120, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4, 1.1)
+}
+
+[sub_resource type="Animation" id="Animation_l2o6g"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EndFightFade:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EndFightFade/ColorRect:color:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EndFightFade/ColorRect:color:g")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EndFightFade/ColorRect:color:b")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EndFightFade/ColorRect:color:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="Animation" id="Animation_bl4nl"]
+resource_name = "monster_slash"
+length = 1.8
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Monster:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(264, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Monster:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(116, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Monster:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.785398, -0.25, 0, 0.25, 0, 0.785398, -0.25, 0, 0.25, 0, -0.610865, -0.25, 0, 0.25, 0, -0.610865, -0.25, 0, 0.25, 0, 0.436332, -0.25, 0, 0.25, 0, 0.436332, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.8, 1, 1.3, 1.4, 1.8)
+}
+
+[sub_resource type="Animation" id="Animation_jc5b7"]
+resource_name = "start"
+length = 4.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Robot:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(29, -0.25, 0, 0.25, 0, 29, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Robot:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-160, -0.25, 0, 0.25, 0, 60, -0.25, 0, 0.25, 0, 55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.8, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RobotHpBar/BarColor:size:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 152, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RobotHpBar/BarColor:size:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0, 20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MonsterHpBar/BarColor:size:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 152, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MonsterHpBar/BarColor:size:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0, 20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.5)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Monster:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(590, -0.25, 0, 0.25, 0, 364, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(2, 4)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Monster:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(116, -0.25, 0, 0.25, 0, 116, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(2, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ywbv6"]
+_data = {
+"RESET": SubResource("Animation_iyhw7"),
+"attack_headbutt": SubResource("Animation_uwv08"),
+"attack_headbutt_recover": SubResource("Animation_7gfbd"),
+"attack_kick": SubResource("Animation_w6l68"),
+"attack_leg_poke": SubResource("Animation_go7er"),
+"attack_leg_poke_recover": SubResource("Animation_uyilp"),
+"attack_pinch": SubResource("Animation_f2tjc"),
+"attack_pinch_recover": SubResource("Animation_drkbe"),
+"attack_poke": SubResource("Animation_3gk5o"),
+"attack_poke_recover": SubResource("Animation_at4vx"),
+"attack_punch": SubResource("Animation_ns4cv"),
+"attack_teep": SubResource("Animation_xyfwp"),
+"attack_teep_recover": SubResource("Animation_v0e21"),
+"fade_out": SubResource("Animation_l2o6g"),
+"monster_slash": SubResource("Animation_bl4nl"),
+"start": SubResource("Animation_jc5b7")
+}
+
+[node name="RobotFight" type="Node2D"]
+process_mode = 1
+texture_filter = 1
+script = ExtResource("1_05fhn")
+metadata/_edit_horizontal_guides_ = [197.0]
+metadata/_edit_vertical_guides_ = [240.0]
+
+[node name="Camera" type="Camera2D" parent="."]
+anchor_mode = 0
+zoom = Vector2(2, 2)
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.152941, 0.737255, 0.94902, 1)
+
+[node name="ActionButtons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 17.0
+offset_top = 208.0
+offset_right = 17.0
+offset_bottom = 255.195
+scale = Vector2(1.5, 1.5)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="FightButton" type="TextureButton" parent="ActionButtons"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 66.0
+offset_bottom = 34.0
+texture_normal = ExtResource("1_kqhus")
+texture_pressed = ExtResource("3_hswn8")
+texture_hover = ExtResource("3_2ijnw")
+texture_disabled = ExtResource("3_2ijnw")
+texture_click_mask = ExtResource("3_yomnl")
+metadata/_edit_use_anchors_ = true
+
+[node name="HealButton" type="TextureButton" parent="ActionButtons"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 71.0
+offset_right = 137.0
+offset_bottom = 34.0
+texture_normal = ExtResource("2_0ktqu")
+texture_pressed = ExtResource("7_irono")
+texture_hover = ExtResource("8_cb8vr")
+texture_disabled = ExtResource("8_cb8vr")
+texture_click_mask = ExtResource("5_q1n71")
+metadata/_edit_use_anchors_ = true
+
+[node name="SelfDestructButton" type="TextureButton" parent="ActionButtons"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 41.0
+offset_right = 107.0
+offset_bottom = 34.0
+texture_normal = ExtResource("3_ac775")
+texture_pressed = ExtResource("11_ly53f")
+texture_hover = ExtResource("12_4wnyu")
+texture_disabled = ExtResource("12_4wnyu")
+texture_click_mask = ExtResource("5_4ka6p")
+metadata/_edit_use_anchors_ = true
+
+[node name="RobotHpBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 240.0
+offset_top = 135.0
+offset_right = 280.0
+offset_bottom = 175.0
+scale = Vector2(1.5, 1.5)
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="BarColor" type="ColorRect" parent="RobotHpBar"]
+layout_mode = 0
+offset_left = -156.0
+offset_top = -87.0
+offset_right = -4.0
+offset_bottom = -67.0
+color = Color(0.275228, 0.941406, 0.253738, 1)
+
+[node name="BarHide" type="Sprite2D" parent="RobotHpBar"]
+position = Vector2(-4, -77)
+skew = 0.785398
+texture = SubResource("GradientTexture2D_hcbog")
+
+[node name="Bar" type="TextureRect" parent="RobotHpBar"]
+z_index = 1
+layout_mode = 0
+offset_left = -157.0
+offset_top = -87.0
+offset_right = -4.0
+offset_bottom = -47.0
+texture = ExtResource("4_pw6fj")
+stretch_mode = 2
+
+[node name="MonsterHpBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 240.0
+offset_top = 135.0
+offset_right = 280.0
+offset_bottom = 175.0
+scale = Vector2(1.5, 1.5)
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="BarColor" type="ColorRect" parent="MonsterHpBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -87.0
+offset_right = 156.0
+offset_bottom = -67.0
+rotation = 3.14159
+pivot_offset = Vector2(76, 10)
+color = Color(0.941406, 0.253738, 0.253738, 1)
+
+[node name="BarHide" type="Sprite2D" parent="MonsterHpBar"]
+position = Vector2(3.99999, -77)
+skew = -0.785398
+texture = SubResource("GradientTexture2D_hcbog")
+
+[node name="Bar" type="TextureRect" parent="MonsterHpBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -87.0
+offset_right = 157.0
+offset_bottom = -47.0
+texture = ExtResource("4_pw6fj")
+stretch_mode = 2
+flip_h = true
+
+[node name="AttackSelect" type="TextureRect" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 201.0
+offset_right = 8.0
+offset_bottom = 201.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("13_0cse6")
+metadata/_edit_group_ = true
+
+[node name="Buttons" type="Control" parent="AttackSelect"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackButton" type="TextureButton" parent="AttackSelect/Buttons"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 16.0
+offset_bottom = 46.0
+texture_normal = ExtResource("14_krlls")
+
+[node name="PageLeft" type="TextureButton" parent="AttackSelect/Buttons"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 30.0
+offset_right = 134.0
+offset_bottom = 46.0
+texture_normal = ExtResource("14_sjc4j")
+
+[node name="PageRight" type="TextureButton" parent="AttackSelect/Buttons"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 30.0
+offset_right = 150.0
+offset_bottom = 46.0
+texture_normal = ExtResource("16_7b767")
+
+[node name="Attacks" type="GridContainer" parent="AttackSelect"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 148.0
+offset_bottom = 30.0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="TopLeft" type="Button" parent="AttackSelect/Attacks"]
+texture_filter = 1
+custom_minimum_size = Vector2(72, 14)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_x5p75")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d121n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ompr1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_bwx0s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4le0m")
+text = "Attack 1"
+metadata/attack = 0
+
+[node name="TopRight" type="Button" parent="AttackSelect/Attacks"]
+custom_minimum_size = Vector2(72, 14)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_anxhl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d121n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ompr1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_bwx0s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4le0m")
+text = "Attack 2"
+metadata/attack = 0
+
+[node name="BottomLeft" type="Button" parent="AttackSelect/Attacks"]
+custom_minimum_size = Vector2(72, 14)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_5ltw3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d121n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ompr1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_bwx0s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4le0m")
+text = "Attack 3"
+metadata/attack = 0
+
+[node name="BottomRight" type="Button" parent="AttackSelect/Attacks"]
+custom_minimum_size = Vector2(72, 14)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_gffja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d121n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ompr1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_bwx0s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4le0m")
+text = "Attack 4"
+metadata/attack = 0
+
+[node name="ExplanationPanel" type="TextureRect" parent="."]
+visible = false
+offset_left = 247.0
+offset_top = 201.0
+offset_right = 472.0
+offset_bottom = 270.0
+texture = ExtResource("15_dsr8s")
+metadata/_edit_group_ = true
+
+[node name="Explanation" type="Label" parent="ExplanationPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+text = "Blah blah blah some important text"
+autowrap_mode = 2
+
+[node name="HealExtras" type="Control" parent="ExplanationPanel"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="ExplanationPanel/HealExtras"]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 38.0
+offset_right = 176.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+text = "Cost: 20x"
+
+[node name="TextureRect" type="TextureRect" parent="ExplanationPanel/HealExtras"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 22.0
+offset_right = 224.0
+offset_bottom = 62.0
+texture = ExtResource("11_27olc")
+
+[node name="YouHaveLabel" type="Label" parent="ExplanationPanel/HealExtras"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 92.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+text = "You have: ###"
+
+[node name="CurrentAttackPanel" type="TextureRect" parent="."]
+visible = false
+offset_left = 247.0
+offset_top = 201.0
+offset_right = 472.0
+offset_bottom = 270.0
+texture = ExtResource("15_dsr8s")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="CurrentAttackPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_r6wl8")
+theme_override_font_sizes/font_size = 8
+text = "Someone attacked with something!"
+autowrap_mode = 2
+
+[node name="Robot" type="Node2D" parent="."]
+z_index = 2
+position = Vector2(29, 55)
+
+[node name="Monster" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(364, 116)
+texture = ExtResource("6_jkrl3")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="Monster"]
+visible = false
+sprite_frames = SubResource("SpriteFrames_t47d5")
+
+[node name="MissileAttackSprite" type="Sprite2D" parent="."]
+visible = false
+z_index = 3
+texture = ExtResource("19_p72u8")
+
+[node name="SelfDestructExplosion" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="SelfDestructExplosion"]
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="EndFightFade" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="EndFightFade"]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+process_mode = 3
+libraries = {
+"": SubResource("AnimationLibrary_ywbv6")
+}
+
+[node name="WrongSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_cl550")
+bus = &"Sound effects"
+
+[node name="Slash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("27_ta4t3")
+bus = &"Sound effects"
+
+[node name="Punch1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_nbunb")
+bus = &"Sound effects"
+
+[node name="Punch2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_fe5rf")
+bus = &"Sound effects"
+
+[node name="Punch3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_sqapv")
+bus = &"Sound effects"
+
+[node name="MissileExplosion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_g1403")
+bus = &"Sound effects"
+
+[node name="SelfDestructExplosionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_mnlw1")
+bus = &"Sound effects"
+
+[node name="BoneBreak" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("35_h42c2")
+bus = &"Sound effects"
+
+[connection signal="pressed" from="ActionButtons/FightButton" to="." method="_on_fight_button_pressed"]
+[connection signal="mouse_entered" from="ActionButtons/HealButton" to="." method="_on_heal_button_mouse_entered"]
+[connection signal="mouse_exited" from="ActionButtons/HealButton" to="." method="_on_heal_button_mouse_exited"]
+[connection signal="pressed" from="ActionButtons/HealButton" to="." method="_on_heal_button_pressed"]
+[connection signal="mouse_entered" from="ActionButtons/SelfDestructButton" to="." method="_on_self_destruct_button_mouse_entered"]
+[connection signal="mouse_exited" from="ActionButtons/SelfDestructButton" to="." method="_on_self_destruct_button_mouse_exited"]
+[connection signal="pressed" from="ActionButtons/SelfDestructButton" to="." method="_on_self_destruct_button_pressed"]
+[connection signal="pressed" from="AttackSelect/Buttons/BackButton" to="." method="_on_attack_menu_back_button_pressed"]
+[connection signal="pressed" from="AttackSelect/Buttons/PageLeft" to="." method="_on_attack_menu_page_left_pressed"]
+[connection signal="pressed" from="AttackSelect/Buttons/PageRight" to="." method="_on_attack_menu_page_right_pressed"]
+[connection signal="pressed" from="AttackSelect/Attacks/TopLeft" to="." method="_on_attack_button_top_left_pressed"]
+[connection signal="pressed" from="AttackSelect/Attacks/TopRight" to="." method="_on_attack_button_top_right_pressed"]
+[connection signal="pressed" from="AttackSelect/Attacks/BottomLeft" to="." method="_on_attack_button_bottom_left_pressed"]
+[connection signal="pressed" from="AttackSelect/Attacks/BottomRight" to="." method="_on_attack_button_bottom_right_pressed"]
+[connection signal="animation_finished" from="Monster/Explosion" to="." method="_on_explosion_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="finished" from="SelfDestructExplosionSound" to="." method="_on_self_destruct_explosion_sound_finished"]

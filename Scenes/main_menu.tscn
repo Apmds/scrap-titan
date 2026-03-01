@@ -1,0 +1,158 @@
+[gd_scene load_steps=15 format=3 uid="uid://dsacr7nc8r63j"]
+
+[ext_resource type="FontFile" uid="uid://tfwf6305of4c" path="res://Assets/Fonts/upheavtt.ttf" id="1_japw0"]
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_o2p65"]
+[ext_resource type="FontFile" uid="uid://hftjt166ltjs" path="res://Assets/Fonts/dogicapixel.otf" id="2_8hq2i"]
+[ext_resource type="Texture2D" uid="uid://dqs7jburd2gpq" path="res://Assets/RobotBuild/head-alternate.png" id="2_sx7pk"]
+[ext_resource type="Texture2D" uid="uid://dwujnbfp5o6wc" path="res://Assets/Buttons/VeryWideButton.png" id="3_fblur"]
+[ext_resource type="Texture2D" uid="uid://d38todmelelcu" path="res://Assets/Buttons/VeryWideButtonHover.png" id="4_m3gel"]
+[ext_resource type="Texture2D" uid="uid://cojmmw7blxrfq" path="res://Assets/Buttons/VeryWideButtonPressed.png" id="5_s40ho"]
+[ext_resource type="Texture2D" uid="uid://e35fad2lre1p" path="res://Assets/Player/idle.png" id="6_lfxq3"]
+[ext_resource type="Texture2D" uid="uid://ef1styh4ffr0" path="res://Assets/RobotBuild/head.png" id="7_7klw3"]
+[ext_resource type="Texture2D" uid="uid://1ql4bt5u0p0g" path="res://Assets/Pieces/scrap.png" id="8_wc8tf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k2b88"]
+texture = ExtResource("3_fblur")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_po3v6"]
+texture = ExtResource("4_m3gel")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w6yfa"]
+texture = ExtResource("5_s40ho")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g6xy7"]
+
+[node name="MainMenu" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o2p65")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.152941, 0.737255, 0.94902, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 53.0
+offset_right = 554.0
+offset_bottom = 200.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_japw0")
+theme_override_font_sizes/font_size = 80
+text = "Scrap
+Titan"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 244.0
+offset_right = 310.0
+offset_bottom = 288.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_japw0")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_k2b88")
+theme_override_styles/hover = SubResource("StyleBoxTexture_po3v6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w6yfa")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g6xy7")
+text = "play game"
+metadata/Start_pos = Vector2(60, 244)
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 563.0
+offset_top = 140.0
+offset_right = 603.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+texture = ExtResource("6_lfxq3")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 214.0
+offset_right = 487.0
+offset_bottom = 254.0
+rotation = -0.785398
+scale = Vector2(2, 2)
+texture = ExtResource("7_7klw3")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 257.0
+offset_right = 586.0
+offset_bottom = 297.0
+rotation = 0.419905
+texture = ExtResource("8_wc8tf")
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 115.0
+offset_right = 548.0
+offset_bottom = 155.0
+texture = ExtResource("8_wc8tf")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 683.0
+offset_top = 209.0
+offset_right = 723.0
+offset_bottom = 249.0
+rotation = -0.349066
+texture = ExtResource("8_wc8tf")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 653.0
+offset_top = 102.0
+offset_right = 693.0
+offset_bottom = 142.0
+rotation = 0.261799
+texture = ExtResource("8_wc8tf")
+
+[node name="TextureRect8" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 665.0
+offset_top = 266.0
+offset_right = 705.0
+offset_bottom = 306.0
+rotation = 2.5846
+texture = ExtResource("8_wc8tf")
+
+[node name="MadeWith" type="Label" parent="."]
+layout_mode = 0
+offset_left = 753.0
+offset_top = 486.0
+offset_right = 871.0
+offset_bottom = 509.0
+theme_override_fonts/font = ExtResource("2_8hq2i")
+text = "Made with"
+
+[node name="GodotLogo" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 875.0
+offset_top = 459.0
+offset_right = 939.0
+offset_bottom = 523.0
+texture_normal = ExtResource("2_sx7pk")
+texture_pressed = ExtResource("2_sx7pk")
+texture_hover = ExtResource("2_sx7pk")
+texture_disabled = ExtResource("2_sx7pk")
+stretch_mode = 5
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="GodotLogo" to="." method="_on_godot_logo_pressed"]

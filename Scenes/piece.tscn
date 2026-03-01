@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhow7fs57noir"]
+
+[ext_resource type="Texture2D" uid="uid://1ql4bt5u0p0g" path="res://Assets/Pieces/scrap.png" id="1_2fuuq"]
+[ext_resource type="Script" path="res://Scripts/piece.gd" id="1_mgbtr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pbru"]
+size = Vector2(16, 16)
+
+[node name="Piece" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1_mgbtr")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8pbru")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_2fuuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
